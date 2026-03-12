@@ -1,0 +1,57 @@
+{
+  "manifest_version": 3,
+  "name": "Trip Sorter — Face Filter for Google Drive",
+  "version": "1.0.0",
+  "description": "Cluster trip photos by face. Click a person to filter your Drive folder instantly.",
+  "permissions": [
+    "activeTab",
+    "scripting",
+    "storage",
+    "identity"
+  ],
+  "host_permissions": [
+    "https://drive.google.com/*",
+    "https://www.googleapis.com/*",
+    "https://lh3.googleusercontent.com/*",
+    "https://cdn.jsdelivr.net/*",
+    "https://raw.githubusercontent.com/*"
+  ],
+  "action": {
+    "default_popup": "popup.html",
+    "default_icon": {
+      "16": "icons/icon16.png",
+      "48": "icons/icon48.png",
+      "128": "icons/icon128.png"
+    }
+  },
+  "content_scripts": [
+    {
+      "matches": [
+        "https://drive.google.com/*"
+      ],
+      "js": [
+        "lib/face-api.min.js",
+        "content.js"
+      ],
+      "css": [
+        "content.css"
+      ],
+      "run_at": "document_idle"
+    }
+  ],
+  "background": {
+    "service_worker": "background.js"
+  },
+  "web_accessible_resources": [
+    {
+      "resources": [
+        "lib/*",
+        "lib/weights/*",
+        "icons/*"
+      ],
+      "matches": [
+        "https://drive.google.com/*"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,5 @@
+/* content.css — minimal reset for Trip Sorter injected elements */
+
+#ts-banner {
+  font-family: 'DM Mono', monospace !important;
+}
